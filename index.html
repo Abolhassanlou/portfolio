@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ََُُSARA4BUSINESS — IT, AI &amp; AI Video Production</title>
+<meta name="description" content="Freelance IT support, network &amp; server administration, web/software development, AI solutions and AI-generated video production.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e17;
+    --bg-soft:#0f1420;
+    --panel:#131a2b;
+    --panel-border:#212a3d;
+    --text:#e7ecf7;
+    --text-dim:#9aa5bd;
+    --accent:#5eead4;
+    --accent2:#8b5cf6;
+    --accent3:#38bdf8;
+    --grad: linear-gradient(135deg,#5eead4 0%,#38bdf8 45%,#8b5cf6 100%);
+    --radius:16px;
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.brand,.btn{font-family:'Space Grotesk',sans-serif;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+
+  /* background glow */
+  body::before{
+    content:"";
+    position:fixed;top:-20%;left:50%;transform:translateX(-50%);
+    width:900px;height:900px;
+    background:radial-gradient(circle, rgba(94,234,212,0.12) 0%, rgba(139,92,246,0.08) 40%, transparent 70%);
+    pointer-events:none;z-index:0;
+  }
+
+  /* header */
+  header{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(10,14,23,0.75);
+    border-bottom:1px solid var(--panel-border);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:var(--maxw);margin:0 auto;}
+  .brand{font-size:20px;font-weight:700;letter-spacing:.5px;}
+  .brand span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .nav-links{display:flex;gap:28px;align-items:center;}
+  .nav-links a{font-size:14.5px;color:var(--text-dim);transition:color .2s;}
+  .nav-links a:hover{color:var(--text);}
+  .lang-toggle{display:flex;gap:6px;background:var(--panel);border:1px solid var(--panel-border);border-radius:999px;padding:4px;}
+  .lang-toggle button{
+    border:none;background:transparent;color:var(--text-dim);
+    font-family:'Inter',sans-serif;font-size:13px;font-weight:600;
+    padding:6px 14px;border-radius:999px;cursor:pointer;transition:all .2s;
+  }
+  .lang-toggle button.active{background:var(--grad);color:#08111a;}
+  .menu-toggle{display:none;background:none;border:none;color:var(--text);font-size:24px;cursor:pointer;}
+
+  /* hero */
+  .hero{position:relative;z-index:1;padding:100px 24px 90px;text-align:center;}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--panel);border:1px solid var(--panel-border);
+    padding:8px 16px;border-radius:999px;font-size:13px;color:var(--text-dim);
+    margin-bottom:28px;
+  }
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);}
+  .hero h1{font-size:clamp(32px,5.5vw,58px);font-weight:700;line-height:1.15;margin-bottom:20px;}
+  .hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero p{max-width:640px;margin:0 auto 36px;color:var(--text-dim);font-size:17px;}
+  .cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 28px;border-radius:12px;font-weight:600;font-size:15px;cursor:pointer;
+    transition:transform .2s, box-shadow .2s;border:none;
+  }
+  .btn-primary{background:var(--grad);color:#08111a;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(94,234,212,0.25);}
+  .btn-ghost{background:transparent;border:1px solid var(--panel-border);color:var(--text);}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+
+  /* stats */
+  .stats{display:flex;justify-content:center;gap:60px;flex-wrap:wrap;padding:0 24px 80px;position:relative;z-index:1;}
+  .stat{text-align:center;}
+  .stat .num{font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat .label{font-size:13px;color:var(--text-dim);margin-top:4px;}
+
+  section{padding:90px 0;position:relative;z-index:1;}
+  .section-head{text-align:center;max-width:600px;margin:0 auto 56px;}
+  .eyebrow{color:var(--accent);font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;}
+  .section-head h2{font-size:clamp(26px,4vw,38px);font-weight:700;margin-bottom:14px;}
+  .section-head p{color:var(--text-dim);font-size:15.5px;}
+
+  /* services */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;}
+  .card{
+    background:var(--panel);border:1px solid var(--panel-border);border-radius:var(--radius);
+    padding:32px 28px;transition:transform .25s, border-color .25s;
+  }
+  .card:hover{transform:translateY(-6px);border-color:var(--accent);}
+  .card .icon{
+    width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    background:var(--grad);font-size:24px;margin-bottom:20px;
+  }
+  .card h3{font-size:19px;margin-bottom:10px;font-weight:600;}
+  .card p{color:var(--text-dim);font-size:14.5px;margin-bottom:16px;}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{font-size:12px;background:var(--bg-soft);border:1px solid var(--panel-border);color:var(--text-dim);padding:4px 10px;border-radius:999px;}
+
+  /* portfolio */
+  .portfolio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;}
+  .pf-card{
+    background:var(--panel);border:1px solid var(--panel-border);border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .pf-thumb{
+    height:160px;display:flex;align-items:center;justify-content:center;font-size:36px;
+    background:linear-gradient(135deg, rgba(94,234,212,0.15), rgba(139,92,246,0.15));
+    border-bottom:1px solid var(--panel-border);
+  }
+  .pf-body{padding:22px 24px;}
+  .pf-body h3{font-size:16.5px;margin-bottom:6px;}
+  .pf-body p{font-size:13.5px;color:var(--text-dim);}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+  .about-grid .panel-box{
+    background:var(--panel);border:1px solid var(--panel-border);border-radius:var(--radius);padding:36px;
+  }
+  .about-grid ul{list-style:none;margin-top:18px;}
+  .about-grid li{padding:8px 0;color:var(--text-dim);font-size:14.5px;display:flex;gap:10px;align-items:flex-start;}
+  .about-grid li::before{content:"▹";color:var(--accent);font-weight:700;}
+
+  /* process */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;}
+  .step{position:relative;padding:28px 22px;background:var(--panel);border:1px solid var(--panel-border);border-radius:var(--radius);}
+  .step .step-num{font-family:'Space Grotesk';font-size:28px;font-weight:700;color:var(--accent);opacity:.5;margin-bottom:10px;}
+  .step h3{font-size:16px;margin-bottom:8px;}
+  .step p{font-size:13.5px;color:var(--text-dim);}
+
+  /* contact */
+  .contact-box{
+    background:var(--panel);border:1px solid var(--panel-border);border-radius:24px;
+    padding:56px 40px;text-align:center;
+    background-image: radial-gradient(circle at top right, rgba(139,92,246,0.12), transparent 60%);
+  }
+  .contact-box h2{font-size:clamp(24px,4vw,34px);margin-bottom:14px;}
+  .contact-box p{color:var(--text-dim);max-width:520px;margin:0 auto 30px;}
+  .contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+  footer{border-top:1px solid var(--panel-border);padding:32px 24px;text-align:center;color:var(--text-dim);font-size:13px;}
+  footer a{color:var(--accent);}
+
+  [data-lang]{display:none;}
+  html[lang="en"] [data-lang="en"]{display:block;}
+  html[lang="en"] span[data-lang="en"]{display:inline;}
+  html[lang="de"] [data-lang="de"]{display:block;}
+  html[lang="de"] span[data-lang="de"]{display:inline;}
+
+  @media (max-width:760px){
+    .nav-links{position:fixed;top:64px;left:0;right:0;background:var(--bg-soft);border-bottom:1px solid var(--panel-border);flex-direction:column;padding:20px 24px;gap:16px;display:none;}
+    .nav-links.open{display:flex;}
+    .menu-toggle{display:block;}
+    .about-grid{grid-template-columns:1fr;}
+    .stats{gap:36px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#top" class="brand">Abol<span>hassanlou</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#services"><span data-lang="en">Services</span><span data-lang="de">Leistungen</span></a>
+      <a href="#portfolio"><span data-lang="en">Portfolio</span><span data-lang="de">Portfolio</span></a>
+      <a href="#about"><span data-lang="en">About</span><span data-lang="de">Über mich</span></a>
+      <a href="#process"><span data-lang="en">Process</span><span data-lang="de">Ablauf</span></a>
+      <a href="#contact"><span data-lang="en">Contact</span><span data-lang="de">Kontakt</span></a>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="lang-toggle">
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+        <button id="btn-de" onclick="setLang('de')">DE</button>
+      </div>
+      <button class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="badge">
+        <span class="dot"></span>
+        <span data-lang="en">Available for Fiverr projects</span>
+        <span data-lang="de">Verfügbar für Fiverr-Projekte</span>
+      </div>
+      <h1 data-lang="en">IT Infrastructure, <span class="grad">AI Solutions</span> &amp; AI Video Production</h1>
+      <h1 data-lang="de">IT-Infrastruktur, <span class="grad">KI-Lösungen</span> &amp; KI-Videoproduktion</h1>
+      <p data-lang="en">I help businesses and creators with IT support &amp; server management, custom software/web development, AI-powered automation, and cinematic AI-generated video content — all delivered through Fiverr.</p>
+      <p data-lang="de">Ich unterstütze Unternehmen und Kreative bei IT-Support &amp; Serververwaltung, individueller Software-/Webentwicklung, KI-gestützter Automatisierung und filmischen KI-generierten Videos — alles über Fiverr.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#" target="_blank" rel="noopener">
+          <span data-lang="en">Hire me on Fiverr</span>
+          <span data-lang="de">Auf Fiverr buchen</span>
+        </a>
+        <a class="btn btn-ghost" href="#services">
+          <span data-lang="en">View Services</span>
+          <span data-lang="de">Leistungen ansehen</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats wrap">
+    <div class="stat"><div class="num">4+</div><div class="label" data-lang="en">Service Categories</div><div class="label" data-lang="de">Servicekategorien</div></div>
+    <div class="stat"><div class="num">100%</div><div class="label" data-lang="en">Custom Solutions</div><div class="label" data-lang="de">Individuelle Lösungen</div></div>
+    <div class="stat"><div class="num">24/7</div><div class="label" data-lang="en">Communication</div><div class="label" data-lang="de">Kommunikation</div></div>
+    <div class="stat"><div class="num">EN/DE</div><div class="label" data-lang="en">Languages Spoken</div><div class="label" data-lang="de">Gesprochene Sprachen</div></div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow" data-lang="en">What I Offer</div>
+        <div class="eyebrow" data-lang="de">Mein Angebot</div>
+        <h2 data-lang="en">Services</h2>
+        <h2 data-lang="de">Leistungen</h2>
+        <p data-lang="en">A focused set of IT and AI services designed for reliability, speed, and quality delivery.</p>
+        <p data-lang="de">Ein fokussiertes Angebot an IT- und KI-Dienstleistungen für Zuverlässigkeit, Geschwindigkeit und Qualität.</p>
+      </div>
+      <div class="grid">
+
+        <div class="card">
+          <div class="icon">🖥️</div>
+          <h3 data-lang="en">IT Support &amp; Networking</h3>
+          <h3 data-lang="de">IT-Support &amp; Netzwerke</h3>
+          <p data-lang="en">Server setup &amp; administration, network configuration, troubleshooting, security hardening, and remote IT support.</p>
+          <p data-lang="de">Server-Einrichtung &amp; -Verwaltung, Netzwerkkonfiguration, Fehlerbehebung, Sicherheitshärtung und Remote-IT-Support.</p>
+          <div class="tags">
+            <span class="tag">Linux</span><span class="tag">Windows Server</span><span class="tag">DevOps</span><span class="tag">Firewall</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="icon">💻</div>
+          <h3 data-lang="en">Web &amp; Software Development</h3>
+          <h3 data-lang="de">Web- &amp; Softwareentwicklung</h3>
+          <p data-lang="en">Websites, web apps, automation scripts, and integrations built with modern, maintainable code.</p>
+          <p data-lang="de">Websites, Web-Apps, Automatisierungsskripte und Integrationen mit modernem, wartbarem Code.</p>
+          <div class="tags">
+            <span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">APIs</span><span class="tag">Automation</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="icon">🤖</div>
+          <h3 data-lang="en">AI Solutions</h3>
+          <h3 data-lang="de">KI-Lösungen</h3>
+          <p data-lang="en">Chatbots, workflow automation, AI-powered tools, and integration of large language models into your product.</p>
+          <p data-lang="de">Chatbots, Workflow-Automatisierung, KI-gestützte Tools und Integration von Sprachmodellen in Ihr Produkt.</p>
+          <div class="tags">
+            <span class="tag">LLM Integration</span><span class="tag">Chatbots</span><span class="tag">n8n</span><span class="tag">Automation</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="icon">🎬</div>
+          <h3 data-lang="en">AI Film &amp; Video Production</h3>
+          <h3 data-lang="de">KI-Film- &amp; Videoproduktion</h3>
+          <p data-lang="en">Short films, ads, and social content created with AI video generation tools — from concept to final cut.</p>
+          <p data-lang="de">Kurzfilme, Werbespots und Social-Media-Content mit KI-Videogenerierung — vom Konzept bis zum finalen Schnitt.</p>
+          <div class="tags">
+            <span class="tag">Runway</span><span class="tag">Sora</span><span class="tag">Pika</span><span class="tag">Editing</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow" data-lang="en">Selected Work</div>
+        <div class="eyebrow" data-lang="de">Ausgewählte Arbeiten</div>
+        <h2 data-lang="en">Portfolio</h2>
+        <h2 data-lang="de">Portfolio</h2>
+        <p data-lang="en">Sample project types — replace with your real case studies and links.</p>
+        <p data-lang="de">Beispielprojekte — ersetzen Sie diese durch Ihre echten Fallstudien und Links.</p>
+      </div>
+      <div class="portfolio-grid">
+        <div class="pf-card">
+          <div class="pf-thumb">🌐</div>
+          <div class="pf-body">
+            <h3 data-lang="en">Business Website Rebuild</h3>
+            <h3 data-lang="de">Neuaufbau einer Unternehmenswebsite</h3>
+            <p data-lang="en">Modern responsive site with a custom CMS and analytics setup.</p>
+            <p data-lang="de">Moderne responsive Website mit individuellem CMS und Analytics.</p>
+          </div>
+        </div>
+        <div class="pf-card">
+          <div class="pf-thumb">🛰️</div>
+          <div class="pf-body">
+            <h3 data-lang="en">Server Migration &amp; Hardening</h3>
+            <h3 data-lang="de">Server-Migration &amp; Härtung</h3>
+            <p data-lang="en">Zero-downtime migration with automated backups and monitoring.</p>
+            <p data-lang="de">Migration ohne Ausfallzeit mit automatisierten Backups und Monitoring.</p>
+          </div>
+        </div>
+        <div class="pf-card">
+          <div class="pf-thumb">🧠</div>
+          <div class="pf-body">
+            <h3 data-lang="en">AI Support Chatbot</h3>
+            <h3 data-lang="de">KI-Support-Chatbot</h3>
+            <p data-lang="en">LLM-based customer support bot integrated into an existing helpdesk.</p>
+            <p data-lang="de">LLM-basierter Support-Bot, integriert in ein bestehendes Helpdesk-System.</p>
+          </div>
+        </div>
+        <div class="pf-card">
+          <div class="pf-thumb">🎞️</div>
+          <div class="pf-body">
+            <h3 data-lang="en">AI-Generated Promo Video</h3>
+            <h3 data-lang="de">KI-generiertes Werbevideo</h3>
+            <p data-lang="en">30-second product promo produced entirely with AI video tools.</p>
+            <p data-lang="de">30-sekündiger Produkt-Promo, vollständig mit KI-Videotools erstellt.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <div class="eyebrow" data-lang="en">About Me</div>
+        <div class="eyebrow" data-lang="de">Über mich</div>
+        <h2 data-lang="en">Bridging IT reliability with AI creativity</h2>
+        <h2 data-lang="de">IT-Zuverlässigkeit trifft KI-Kreativität</h2>
+        <p data-lang="en" style="margin-top:16px;color:var(--text-dim);">I work across two worlds: keeping systems and networks stable, and pushing what AI tools can create — from automations to full AI-generated films. On Fiverr I focus on clear communication, fast turnarounds, and deliverables that actually solve the problem.</p>
+        <p data-lang="de" style="margin-top:16px;color:var(--text-dim);">Ich bewege mich zwischen zwei Welten: Systeme und Netzwerke stabil halten und gleichzeitig das Potenzial von KI-Tools ausschöpfen — von Automatisierungen bis zu vollständigen KI-generierten Filmen. Auf Fiverr stehen klare Kommunikation, schnelle Lieferzeiten und wirklich funktionierende Ergebnisse im Mittelpunkt.</p>
+      </div>
+      <div class="panel-box">
+        <h3 data-lang="en">Why work with me</h3>
+        <h3 data-lang="de">Warum mit mir arbeiten</h3>
+        <ul>
+          <li><span data-lang="en">Cross-disciplinary: IT infrastructure + AI tooling</span><span data-lang="de">Interdisziplinär: IT-Infrastruktur + KI-Tools</span></li>
+          <li><span data-lang="en">Clear scoping and honest timelines</span><span data-lang="de">Klare Leistungsumfänge und ehrliche Zeitpläne</span></li>
+          <li><span data-lang="en">Fluent in English and German</span><span data-lang="de">Fließend in Englisch und Deutsch</span></li>
+          <li><span data-lang="en">Revisions until you're satisfied</span><span data-lang="de">Überarbeitungen bis zu Ihrer Zufriedenheit</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow" data-lang="en">How It Works</div>
+        <div class="eyebrow" data-lang="de">Ablauf</div>
+        <h2 data-lang="en">Simple, transparent process</h2>
+        <h2 data-lang="de">Einfacher, transparenter Ablauf</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3 data-lang="en">Message me on Fiverr</h3>
+          <h3 data-lang="de">Kontaktieren Sie mich auf Fiverr</h3>
+          <p data-lang="en">Share your requirements and goals.</p>
+          <p data-lang="de">Teilen Sie Ihre Anforderungen und Ziele mit.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3 data-lang="en">Scope &amp; quote</h3>
+          <h3 data-lang="de">Umfang &amp; Angebot</h3>
+          <p data-lang="en">I confirm scope, timeline, and price.</p>
+          <p data-lang="de">Ich bestätige Umfang, Zeitplan und Preis.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3 data-lang="en">Build &amp; deliver</h3>
+          <h3 data-lang="de">Umsetzung &amp; Lieferung</h3>
+          <p data-lang="en">Regular updates, then final delivery.</p>
+          <p data-lang="de">Regelmäßige Updates, dann finale Lieferung.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <h3 data-lang="en">Revise &amp; support</h3>
+          <h3 data-lang="de">Überarbeitung &amp; Support</h3>
+          <p data-lang="en">Refinements and after-delivery support.</p>
+          <p data-lang="de">Anpassungen und Support nach der Lieferung.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <h2 data-lang="en">Ready to start a project?</h2>
+        <h2 data-lang="de">Bereit für Ihr Projekt?</h2>
+        <p data-lang="en">Reach out on Fiverr for a quote, or email me directly.</p>
+        <p data-lang="de">Kontaktieren Sie mich auf Fiverr für ein Angebot oder direkt per E-Mail.</p>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="#" target="_blank" rel="noopener">
+            <span data-lang="en">View Fiverr Profile</span>
+            <span data-lang="de">Fiverr-Profil ansehen</span>
+          </a>
+          <a class="btn btn-ghost" href="mailto:abolhassanlou@gmail.com">abolhassanlou@gmail.com</a>
+          <a class="btn btn-ghost" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span data-lang="en">© <span id="year-en"></span> Abolhassanlou. Built with GitHub Pages.</span>
+  <span data-lang="de">© <span id="year-de"></span> Abolhassanlou. Erstellt mit GitHub Pages.</span>
+</footer>
+
+<script>
+  document.getElementById('year-en').textContent = new Date().getFullYear();
+  document.getElementById('year-de').textContent = new Date().getFullYear();
+
+  function setLang(lang){
+    document.documentElement.setAttribute('lang', lang);
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-de').classList.toggle('active', lang === 'de');
+    localStorage.setItem('site-lang', lang);
+    document.getElementById('navLinks').classList.remove('open');
+  }
+
+  (function(){
+    var saved = localStorage.getItem('site-lang');
+    var browserLang = (navigator.language || 'en').slice(0,2);
+    var initial = saved || (browserLang === 'de' ? 'de' : 'en');
+    setLang(initial);
+  })();
+
+  // close mobile menu on link click
+  document.querySelectorAll('.nav-links a').forEach(function(a){
+    a.addEventListener('click', function(){
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>
